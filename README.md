@@ -18,6 +18,23 @@
 
 ---
 
+## Start working
+```sh
+.tuios/mode up      # dev session: Hermes orchestrator + Claude, AstroNvim + lazygit
+```
+Or `cd` here inside tuios and trust `.tuios.tape` (Ctrl+B T t).
+
+## Where things live
+- `docs/` — documentation, [Diátaxis](https://diataxis.fr/) style ([index](docs/README.md))
+- `schema/` — Bruno API collection for manual testing (not the generic DB-schema convention below)
+- `scripts/`, `logs/` — created when first needed
+- `journal/` — Logseq notes, not tracked
+
+Conventions (commits, branching, releases) are in [AGENTS.md](AGENTS.md); the
+standards behind them, with links, are in [docs/reference/standards.md](docs/reference/standards.md).
+
+---
+
 ## ✨ Features
 
 ### 🔀 Multi-Tenancy
