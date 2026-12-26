@@ -1,0 +1,27 @@
+name: release-please
+
+# Release Please owns releases (see AGENTS.md). On every push to main it opens or
+# updates a release PR with the next version and changelog, derived from the
+# Conventional Commits since the last release. Merging that PR tags the release
+# and publishes it on GitHub. Nothing here builds or deploys.
+#
+# RELEASE_PLEASE_TOKEN is a personal access token (kept in 1Password; the secret
+# is a copy) for repos where the default token may not open pull requests.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v5
+        with:
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          target-branch: main
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
